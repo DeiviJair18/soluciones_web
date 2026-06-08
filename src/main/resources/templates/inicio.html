@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal informativo sobre las Elecciones Generales Perú 2026. Conoce a los candidatos, locales de votación, multas y pasos para emitir un voto informado.">
+    <meta name="author" content="CitePerú Soluciones Web">
+    <title>Elecciones Generales Perú 2026 | Portal de Información Electoral</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- Custom Premium Styles -->
+    <style>
+        :root {
+            --peru-red: #d91e36;
+            --peru-red-dark: #bd0f26;
+            --peru-red-light: #fff5f6;
+            --slate-dark: #111827;
+            --slate-gray: #374151;
+            --slate-light: #f3f4f6;
+            --accent-gold: #ffb703;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #fafbfc;
+            color: var(--slate-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--peru-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff !important;
+        }
+
+        .navbar-brand span {
+            color: var(--peru-red);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--peru-red-dark) 0%, #800a18 100%);
+            color: white;
+            padding: 6rem 0 5rem 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(189, 15, 38, 0.2);
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Session 9 Greeting Banner */
+        .greeting-card {
+            border: none;
+            background: linear-gradient(to right, #ffffff, var(--peru-red-light));
+            border-left: 5px solid var(--peru-red);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .greeting-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(217, 30, 54, 0.1);
+        }
+
+        /* Custom Cards */
+        .custom-card {
+            border: none;
+            border-radius: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .bg-red-light {
+            background-color: var(--peru-red-light);
+            color: var(--peru-red);
+        }
+
+        .bg-gold-light {
+            background-color: rgba(255, 183, 3, 0.1);
+            color: #d48c00;
+        }
+
+        .bg-blue-light {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+        }
+
+        /* Candidate & Vote Simulator */
+        .candidate-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--slate-light);
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--peru-red);
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 50px;
+            background-color: var(--slate-light);
+            overflow: visible;
+        }
+
+        .progress-bar {
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--peru-red) 0%, var(--peru-red-dark) 100%);
+            position: relative;
+        }
+
+        /* Steps Timeline */
+        .timeline-step {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--peru-red);
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(219, 30, 54, 0.2);
+            z-index: 2;
+        }
+
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            left: 22px;
+            top: 45px;
+            width: 2px;
+            height: calc(100% + 1.5rem);
+            background-color: rgba(217, 30, 54, 0.15);
+            z-index: 1;
+        }
+
+        .timeline-step:last-child::before {
+            display: none;
+        }
+
+        /* FAQ Accordion Customization */
+        .accordion-item {
+            border: none;
+            border-radius: 12px !important;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            background-color: #ffffff;
+            color: var(--slate-dark);
+            box-shadow: none !important;
+            border-radius: 12px !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--peru-red-light);
+            color: var(--peru-red-dark);
+        }
+
+        .accordion-button::after {
+            font-family: "bootstrap-icons";
+            content: "\F2E2";
+            background-image: none;
+            transform: scale(1.1);
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            content: "\F2E2";
+            transform: rotate(180deg) scale(1.1);
+            color: var(--peru-red);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--slate-dark);
+            color: #9ca3af;
+            border-top: 5px solid var(--peru-red);
+            padding: 4rem 0 2rem 0;
+        }
+
+        footer h5 {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        footer a:hover {
+            color: var(--peru-red);
+            padding-left: 4px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--peru-red);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--peru-red-dark);
+        }
+
+        .btn-peru {
+            background-color: var(--peru-red);
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.6rem 1.75rem;
+            border: none;
+            box-shadow: 0 4px 15px rgba(217, 30, 54, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-peru:hover {
+            background-color: var(--peru-red-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 30, 54, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/" id="nav-brand-main">
+                <i class="bi bi-box-seam-fill me-2 text-danger"></i>INFO<span>VOTO</span> PERÚ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation" id="btn-navbar-toggle">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#inicio"><i class="bi bi-house-door me-1"></i> Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#entidades"><i class="bi bi-bank me-1"></i> Organismos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#simulador"><i class="bi bi-bar-chart me-1"></i> Resultados</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#guia"><i class="bi bi-info-circle me-1"></i> ¿Cómo votar?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq"><i class="bi bi-question-circle me-1"></i> Preguntas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section" id="inicio">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-center text-lg-start mb-5 mb-lg-0">
+                    <div class="hero-badge mb-3">
+                        <i class="bi bi-calendar-event-fill"></i> Elecciones Generales 2026
+                    </div>
+                    <h1 class="display-3 fw-bold mb-3">Decide el Futuro de nuestro Perú</h1>
+                    <p class="lead mb-4 opacity-90">Accede a información electoral verificada, consulta tus candidatos, conoce el paso a paso del sufragio y mantente informado con datos oficiales.</p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="#simulador" class="btn btn-peru btn-lg"><i class="bi bi-bar-chart-fill me-2"></i> Ver Simulación</a>
+                        <a href="#guia" class="btn btn-outline-light btn-lg rounded-pill px-4"><i class="bi bi-book-fill me-2"></i> Guía del Elector</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center position-relative">
+                    <!-- Dynamic graphic/badge -->
+                    <div class="p-4 bg-white bg-opacity-10 rounded-4 border border-white border-opacity-20 backdrop-blur shadow-lg">
+                        <i class="bi bi-box-seam text-white" style="font-size: 5rem;"></i>
+                        <h3 class="mt-3 text-white fw-bold">Voto Ciudadano</h3>
+                        <p class="text-white text-opacity-80">"El poder de elegir reside en ti. Haz que tu voz sea escuchada este 2026."</p>
+                        <hr class="border-white border-opacity-25 my-3">
+                        <div class="row text-center text-white">
+                            <div class="col-4">
+                                <h4 class="fw-bold m-0" id="stat-voters">25.2M</h4>
+                                <small class="text-white text-opacity-70">Electores</small>
+                            </div>
+                            <div class="col-4">
+                                <h4 class="fw-bold m-0" id="stat-tables">84K+</h4>
+                                <small class="text-white text-opacity-70">Mesas</small>
+                            </div>
+                            <div class="col-4">
+                                <h4 class="fw-bold m-0" id="stat-regions">25</h4>
+                                <small class="text-white text-opacity-70">Regiones</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container my-5">
+
+        <!-- Banner Dinámico: Actividad 9 (Spring Boot & Thymeleaf Validation) -->
+        <section class="row mb-5" id="banner-saludo">
+            <div class="col-12">
+                <div class="card greeting-card p-4">
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-red-light p-3 rounded-3">
+                                <i class="bi bi-journal-code fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-danger mb-1">Estado de la Actividad Académica</h5>
+                                <!-- Thymeleaf variable dynamic insertion -->
+                                <p class="card-text text-muted fs-6 mb-0" th:text="${mensajeActividad}" id="dynamic-greeting-text">
+                                    ¡Hola! Bienvenido al sistema de elecciones de Perú.
+                                </p>
+                                <div class="mt-2">
+                                    <span class="badge bg-success rounded-pill px-2 py-1"><i class="bi bi-check-circle-fill me-1"></i> Spring MVC y Thymeleaf Activo</span>
+                                    <span class="badge bg-secondary rounded-pill px-2 py-1 ms-1">Nombre: <span th:text="${nombreUsuario}">Profesor</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organismos Electorales Section -->
+        <section id="entidades" class="mb-5 py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5"><span class="text-danger">Sistema</span> Electoral Peruano</h2>
+                <p class="text-muted lead">Conoce las tres instituciones fundamentales que garantizan la transparencia y la democracia de los comicios.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Card JNE -->
+                <div class="col-md-4">
+                    <div class="card custom-card p-4">
+                        <div class="card-icon-wrapper bg-red-light">
+                            <i class="bi bi-balance-scale"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">JNE</h4>
+                        <h6 class="text-muted mb-3">Jurado Nacional de Elecciones</h6>
+                        <p class="text-muted flex-grow-1">Es el organismo constitucional autónomo encargado de administrar justicia en materia electoral, fiscalizar la legalidad del sufragio y proclamar los resultados oficiales.</p>
+                        <ul class="list-unstyled text-muted mb-4">
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Inscripción de partidos y candidatos</li>
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Resolución de controversias legales</li>
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Educación electoral cívica</li>
+                        </ul>
+                        <a href="https://www.jne.gob.pe" target="_blank" class="btn btn-outline-danger w-100 rounded-pill mt-auto" id="link-jne-portal">Visitar Portal JNE</a>
+                    </div>
+                </div>
+                
+                <!-- Card ONPE -->
+                <div class="col-md-4">
+                    <div class="card custom-card p-4">
+                        <div class="card-icon-wrapper bg-gold-light">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">ONPE</h4>
+                        <h6 class="text-muted mb-3">Oficina Nacional de Procesos Electorales</h6>
+                        <p class="text-muted flex-grow-1">Es la autoridad máxima encargada de organizar y ejecutar los procesos electorales, garantizando el respeto a la voluntad ciudadana en las urnas.</p>
+                        <ul class="list-unstyled text-muted mb-4">
+                            <li><i class="bi bi-check2 text-warning me-2"></i>Diseño y distribución de cédulas</li>
+                            <li><i class="bi bi-check2 text-warning me-2"></i>Conteo, escrutinio y publicación de actas</li>
+                            <li><i class="bi bi-check2 text-warning me-2"></i>Asignación de locales de votación</li>
+                        </ul>
+                        <a href="https://www.onpe.gob.pe" target="_blank" class="btn btn-outline-warning w-100 rounded-pill mt-auto" id="link-onpe-portal" style="color: #d48c00; border-color: #ffb703;">Visitar Portal ONPE</a>
+                    </div>
+                </div>
+                
+                <!-- Card RENIEC -->
+                <div class="col-md-4">
+                    <div class="card custom-card p-4">
+                        <div class="card-icon-wrapper bg-blue-light">
+                            <i class="bi bi-card-heading"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">RENIEC</h4>
+                        <h6 class="text-muted mb-3">Registro Nacional de Identificación y Estado Civil</h6>
+                        <p class="text-muted flex-grow-1">Responsable de mantener el registro de identidad de todos los peruanos y elaborar el padrón electoral depurado que sirve para las elecciones.</p>
+                        <ul class="list-unstyled text-muted mb-4">
+                            <li><i class="bi bi-check2 text-primary me-2"></i>Emisión y renovación del DNI</li>
+                            <li><i class="bi bi-check2 text-primary me-2"></i>Actualización del padrón de electores</li>
+                            <li><i class="bi bi-check2 text-primary me-2"></i>Registro de nacimientos, matrimonios y defunciones</li>
+                        </ul>
+                        <a href="https://www.reniec.gob.pe" target="_blank" class="btn btn-outline-primary w-100 rounded-pill mt-auto" id="link-reniec-portal">Visitar Portal RENIEC</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Candidate Results Simulator Section -->
+        <section id="simulador" class="mb-5 py-5 bg-white rounded-4 p-4 shadow-sm">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-8">
+                    <h2 class="fw-bold"><i class="bi bi-pie-chart-fill text-danger me-2"></i>Simulador interactivo de Resultados</h2>
+                    <p class="text-muted">Simula los votos del electorado para ver cómo cambian las proyecciones y el porcentaje de actas procesadas en tiempo real. Haz clic en "Simular Votación" para generar nuevos porcentajes.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-peru" id="btn-simular-votos">
+                        <i class="bi bi-arrow-repeat me-2"></i>Simular Votación
+                    </button>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Candidate List Column -->
+                <div class="col-lg-7">
+                    <!-- Candidate 1 -->
+                    <div class="card p-3 mb-3 border-0 bg-light rounded-3">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <div class="candidate-avatar">AP</div>
+                            </div>
+                            <div class="col">
+                                <h5 class="fw-bold mb-1">Alianza por el Progreso (APP)</h5>
+                                <small class="text-muted">Candidato Presidencial</small>
+                                <div class="progress mt-2 mb-1">
+                                    <div class="progress-bar" role="progressbar" style="width: 28%;" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100" id="bar-cand-1"></div>
+                                </div>
+                            </div>
+                            <div class="col-auto text-end">
+                                <h4 class="fw-bold text-danger mb-0" id="text-cand-1">28.0%</h4>
+                                <small class="text-muted" id="votes-cand-1">3.4M votos</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 2 -->
+                    <div class="card p-3 mb-3 border-0 bg-light rounded-3">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <div class="candidate-avatar" style="color: #0d6efd;">FP</div>
+                            </div>
+                            <div class="col">
+                                <h5 class="fw-bold mb-1">Fuerza Popular (FP)</h5>
+                                <small class="text-muted">Candidato Presidencial</small>
+                                <div class="progress mt-2 mb-1">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 24%;" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100" id="bar-cand-2"></div>
+                                </div>
+                            </div>
+                            <div class="col-auto text-end">
+                                <h4 class="fw-bold text-primary mb-0" id="text-cand-2">24.0%</h4>
+                                <small class="text-muted" id="votes-cand-2">2.9M votos</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 3 -->
+                    <div class="card p-3 mb-3 border-0 bg-light rounded-3">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <div class="candidate-avatar" style="color: #ffb703;">RP</div>
+                            </div>
+                            <div class="col">
+                                <h5 class="fw-bold mb-1">Renovación Popular (RP)</h5>
+                                <small class="text-muted">Candidato Presidencial</small>
+                                <div class="progress mt-2 mb-1">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 18%;" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100" id="bar-cand-3"></div>
+                                </div>
+                            </div>
+                            <div class="col-auto text-end">
+                                <h4 class="fw-bold text-warning mb-0" id="text-cand-3" style="color: #d48c00 !important;">18.0%</h4>
+                                <small class="text-muted" id="votes-cand-3">2.2M votos</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 4 (Others) -->
+                    <div class="card p-3 border-0 bg-light rounded-3">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <div class="candidate-avatar" style="color: #6c757d;">OT</div>
+                            </div>
+                            <div class="col">
+                                <h5 class="fw-bold mb-1">Otros Partidos / Blanco / Nulo</h5>
+                                <small class="text-muted">Consolidado</small>
+                                <div class="progress mt-2 mb-1">
+                                    <div class="progress-bar bg-secondary" role="progressbar" style="width: 30%;" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" id="bar-cand-4"></div>
+                                </div>
+                            </div>
+                            <div class="col-auto text-end">
+                                <h4 class="fw-bold text-secondary mb-0" id="text-cand-4">30.0%</h4>
+                                <small class="text-muted" id="votes-cand-4">3.6M votos</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Stats Column -->
+                <div class="col-lg-5">
+                    <div class="border rounded-4 p-4 h-100 bg-light">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-info-circle-fill text-danger me-2"></i>Ficha de Escrutinio Simulado</h5>
+                        
+                        <div class="mb-4">
+                            <label class="form-label d-flex justify-content-between">
+                                <span>Actas Procesadas</span>
+                                <span class="fw-bold text-danger" id="actas-percent">92.45%</span>
+                            </label>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 92.45%;" aria-valuenow="92.45" aria-valuemin="0" aria-valuemax="100" id="bar-actas"></div>
+                            </div>
+                        </div>
+
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Total Votos Emitidos:</span>
+                                <strong id="total-votos-em">12,100,000</strong>
+                            </li>
+                            <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Votos Válidos:</span>
+                                <strong id="votos-validos-em">10,890,000</strong>
+                            </li>
+                            <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Votos Blancos/Nulos:</span>
+                                <strong id="votos-blancos-em">1,210,000</strong>
+                            </li>
+                            <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Última actualización:</span>
+                                <span class="badge bg-danger text-wrap" id="live-time">Hace unos instantes</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-4 p-3 bg-white rounded-3 border">
+                            <p class="small text-muted mb-0"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i><strong>Nota importante:</strong> Los porcentajes y cantidades mostrados arriba son simulaciones interactivas generadas dinámicamente con JavaScript para efectos de demostración de esta plantilla Bootstrap.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step-by-Step Voting Guide Section -->
+        <section id="guia" class="mb-5 py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5">Guía de Votación: Paso a Paso</h2>
+                <p class="text-muted lead">Conoce el protocolo oficial establecido para sufragar con seguridad, agilidad y corrección.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="bg-white rounded-4 p-4 shadow-sm border-0">
+                        <!-- Step 1 -->
+                        <div class="timeline-step">
+                            <div class="timeline-number">1</div>
+                            <h5 class="fw-bold">Consulta tu Local y Mesa de Votación</h5>
+                            <p class="text-muted mb-0">Antes del día de las elecciones, ingresa a la plataforma web de la ONPE con tu número de DNI para verificar tu local de votación, el número de mesa y si fuiste elegido miembro de mesa.</p>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="timeline-step">
+                            <div class="timeline-number">2</div>
+                            <h5 class="fw-bold">Presenta tu DNI en la Mesa de Sufragio</h5>
+                            <p class="text-muted mb-0">Dirígete a tu mesa respectiva y entrega tu DNI (Físico o DNI Electrónico) a los miembros de mesa para verificar tu identidad y recibir tu cédula de votación firmada por el presidente de mesa.</p>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div class="timeline-step">
+                            <div class="timeline-number">3</div>
+                            <h5 class="fw-bold">Emite tu Voto Secreto en la Cámara Secreta</h5>
+                            <p class="text-muted mb-0">Pasa de manera individual a la cámara secreta. Recuerda que para elegir la presidencia puedes marcar con una cruz (✖) o aspa (✚) sobre el símbolo del partido. También puedes realizar el voto preferencial escribiendo los números de tus candidatos preferidos para el Congreso.</p>
+                        </div>
+                        
+                        <!-- Step 4 -->
+                        <div class="timeline-step">
+                            <div class="timeline-number">4</div>
+                            <h5 class="fw-bold">Deposita el Voto, Firma y Coloca tu Huella</h5>
+                            <p class="text-muted mb-0">Dobla tu cédula, sella tu voto introduciéndolo en el ánfora. Luego firma la lista de electores de la mesa y coloca tu huella dactilar derecha. Asegúrate de recibir tu DNI de vuelta con el holograma oficial pegado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section id="faq" class="mb-5 py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5">Preguntas Frecuentes</h2>
+                <p class="text-muted lead">Respuestas rápidas a las consultas más habituales sobre las elecciones y las leyes electorales en el Perú.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="accordionElectoral">
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" id="btn-faq-1">
+                                    ¿El voto es obligatorio en el Perú?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionElectoral">
+                                <div class="accordion-body text-muted">
+                                    Sí, el voto es obligatorio para todos los ciudadanos peruanos desde los 18 años hasta cumplir los 70 años. Para los mayores de 70 años, el voto es facultativo/opcional.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" id="btn-faq-2">
+                                    ¿De cuánto es la multa electoral por no votar?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionElectoral">
+                                <div class="accordion-body text-muted">
+                                    Las multas varían según el nivel socioeconómico asignado por el INEI a tu distrito:
+                                    <ul class="mt-2">
+                                        <li><strong>Distrito No Pobre:</strong> S/ 103.00 (aprox. 2% de la UIT)</li>
+                                        <li><strong>Distrito Pobre No Extremo:</strong> S/ 51.50</li>
+                                        <li><strong>Distrito Pobre Extremo:</strong> S/ 25.75</li>
+                                    </ul>
+                                    <em>Nota: Si eres miembro de mesa y no asistes, se suma una multa adicional de S/ 257.50.</em>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" id="btn-faq-3">
+                                    ¿Puedo votar si mi DNI está vencido?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionElectoral">
+                                <div class="accordion-body text-muted">
+                                    Por ley, todos los ciudadanos deben tener su DNI vigente al votar. Sin embargo, en procesos electorales previos, la RENIEC y el JNE han publicado resoluciones excepcionales de última hora para prorrogar la validez de los DNI vencidos y permitir que más personas puedan votar. Se recomienda verificar los comunicados oficiales del JNE antes de la fecha.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" id="btn-faq-4">
+                                    ¿Qué es el voto preferencial para el Congreso?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionElectoral">
+                                <div class="accordion-body text-muted">
+                                    El voto preferencial te permite elegir hasta dos candidatos específicos dentro del partido político de tu elección para el Congreso. Para ejercerlo, debes marcar con una cruz o aspa el símbolo de tu partido y escribir en los casilleros de voto preferencial los números correspondientes a tus candidatos elegidos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Subscription Modal trigger / Box -->
+        <section class="row mb-5 text-center py-4 bg-light rounded-4 border">
+            <div class="col-md-8 mx-auto">
+                <h3 class="fw-bold mb-2">¿Quieres recibir las alertas de actas al 100%?</h3>
+                <p class="text-muted mb-4">Ingresa tu correo y te enviaremos una notificación oficial una vez que la ONPE termine el escrutinio de la segunda vuelta.</p>
+                <form class="d-flex flex-column flex-sm-row justify-content-center gap-2" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte! Te enviaremos alertas oficiales.'); this.reset();">
+                    <input type="email" class="form-control rounded-pill px-4" placeholder="correo@ejemplo.com" required style="max-width: 320px;" id="input-sub-email">
+                    <button type="submit" class="btn btn-peru rounded-pill" id="btn-submit-sub">Suscribirse</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">INFOVOTO PERÚ</h5>
+                    <p class="small">Plataforma informativa independiente dedicada a promover el voto responsable, informado y democrático en el territorio peruano.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="https://facebook.com" target="_blank" class="fs-4 text-white text-opacity-75"><i class="bi bi-facebook"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="fs-4 text-white text-opacity-75"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="fs-4 text-white text-opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-lg-2 offset-lg-2">
+                    <h5 class="mb-3">Enlaces Útiles</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio"><i class="bi bi-chevron-right small me-1"></i>Inicio</a></li>
+                        <li><a href="#entidades"><i class="bi bi-chevron-right small me-1"></i>Organismos</a></li>
+                        <li><a href="#simulador"><i class="bi bi-chevron-right small me-1"></i>Resultados</a></li>
+                        <li><a href="#guia"><i class="bi bi-chevron-right small me-1"></i>Cómo Votar</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <h5 class="mb-3">Contacto e Información</h5>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-danger"></i>Lima, Perú</p>
+                    <p class="small mb-1"><i class="bi bi-envelope me-2 text-danger"></i>contacto@citeperu.pe</p>
+                    <p class="small mb-0"><i class="bi bi-code-square me-2 text-danger"></i>Spring Boot & Thymeleaf App</p>
+                </div>
+            </div>
+            
+            <hr class="border-secondary my-4">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small mb-0">&copy; 2026 INFOVOTO PERÚ. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <a href="#" class="small text-muted me-3">Políticas de Privacidad</a>
+                    <a href="#" class="small text-muted">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Simulation & Interactivity JavaScript -->
+    <script>
+        document.getElementById('btn-simular-votos').addEventListener('click', function() {
+            // Generate mock percentages for 4 components summing up to 100%
+            let val1 = Math.random() * 20 + 15; // 15% to 35%
+            let val2 = Math.random() * 20 + 15; // 15% to 35%
+            let val3 = Math.random() * 15 + 10; // 10% to 25%
+            let val4 = 100 - (val1 + val2 + val3); // Remaining to reach 100%
+            
+            // Format percentages
+            val1 = parseFloat(val1.toFixed(1));
+            val2 = parseFloat(val2.toFixed(1));
+            val3 = parseFloat(val3.toFixed(1));
+            val4 = parseFloat(val4.toFixed(1));
+            
+            // Re-adjust slightly in case rounding made it != 100
+            let sum = val1 + val2 + val3 + val4;
+            if (sum !== 100) {
+                val4 = parseFloat((val4 + (100 - sum)).toFixed(1));
+            }
+            
+            // Calculate simulated votes based on 12,100,000 total votes
+            const totalVotes = 12100000;
+            const votes1 = Math.round((val1 / 100) * totalVotes);
+            const votes2 = Math.round((val2 / 100) * totalVotes);
+            const votes3 = Math.round((val3 / 100) * totalVotes);
+            const votes4 = totalVotes - (votes1 + votes2 + votes3);
+            
+            // Update Candidate 1 (APP)
+            document.getElementById('bar-cand-1').style.width = val1 + '%';
+            document.getElementById('bar-cand-1').setAttribute('aria-valuenow', val1);
+            document.getElementById('text-cand-1').innerText = val1 + '%';
+            document.getElementById('votes-cand-1').innerText = votes1.toLocaleString('es-PE') + ' votos';
+            
+            // Update Candidate 2 (FP)
+            document.getElementById('bar-cand-2').style.width = val2 + '%';
+            document.getElementById('bar-cand-2').setAttribute('aria-valuenow', val2);
+            document.getElementById('text-cand-2').innerText = val2 + '%';
+            document.getElementById('votes-cand-2').innerText = votes2.toLocaleString('es-PE') + ' votos';
+            
+            // Update Candidate 3 (RP)
+            document.getElementById('bar-cand-3').style.width = val3 + '%';
+            document.getElementById('bar-cand-3').setAttribute('aria-valuenow', val3);
+            document.getElementById('text-cand-3').innerText = val3 + '%';
+            document.getElementById('votes-cand-3').innerText = votes3.toLocaleString('es-PE') + ' votos';
+            
+            // Update Candidate 4 (Others)
+            document.getElementById('bar-cand-4').style.width = val4 + '%';
+            document.getElementById('bar-cand-4').setAttribute('aria-valuenow', val4);
+            document.getElementById('text-cand-4').innerText = val4 + '%';
+            document.getElementById('votes-cand-4').innerText = votes4.toLocaleString('es-PE') + ' votos';
+            
+            // Update Actas processed to a higher random value or full 100%
+            let actasVal = Math.random() * 5 + 95; // 95% to 100%
+            actasVal = parseFloat(actasVal.toFixed(2));
+            if (actasVal > 100) actasVal = 100.00;
+            
+            document.getElementById('bar-actas').style.width = actasVal + '%';
+            document.getElementById('bar-actas').setAttribute('aria-valuenow', actasVal);
+            document.getElementById('actas-percent').innerText = actasVal + '%';
+            
+            // Update time
+            const now = new Date();
+            document.getElementById('live-time').innerText = 'Simulado a las ' + now.toLocaleTimeString('es-PE');
+        });
+    </script>
+</body>
+</html>
